@@ -136,7 +136,6 @@ export default function App() {
   const interest = attempt?.interestSaved
     ? 'saved'
     : interestStatus && interestStatus.attemptId === attempt?.id ? interestStatus.state : 'idle';
-  const labels = { creative: 'Sáng tạo', logic: 'Hệ thống', social: 'Kết nối', intrapersonal: 'Tự quan sát', execution: 'Thực thi', intuition: 'Chiến lược' };
 
   return <BetaView
     screen={screen}
@@ -147,7 +146,7 @@ export default function App() {
     total={quiz.questions.length}
     selected={selected}
     profile={result?.profile}
-    leaders={result?.leaders.map(dimension => labels[dimension]) ?? []}
+    leaders={result?.leaders ?? []}
     offerSample={quiz.offerSample}
     interest={interest}
     shareUrl={shareUrl.href}

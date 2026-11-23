@@ -69,7 +69,7 @@ function BetaOffer({ offerSample, interest, onInterest, onOfferVisible }: OfferP
   return (
     <section ref={offer} className="beta-offer" aria-labelledby={titleId}>
       <p className="beta-kicker">Đọc thử báo cáo</p>
-      <h2 id={titleId}>Từ ưu thế đến nghề tay trái</h2>
+      <h2 id={titleId}>Áp dụng ưu thế vào công việc</h2>
       <div className="beta-excerpt">
         <h3>{offerSample.title}</h3>
         <p>{offerSample.summary}</p>
@@ -79,7 +79,7 @@ function BetaOffer({ offerSample, interest, onInterest, onOfferVisible }: OfferP
       <p className="beta-offer-note">Bản thử nghiệm chỉ ghi nhận sự quan tâm. Không thu tiền.</p>
       <button type="button" className="beta-button beta-button--accent" onClick={onInterest}
         disabled={interest === 'pending' || interest === 'saved'}>
-        {interest === 'pending' ? 'Đang ghi nhận…' : interest === 'saved' ? 'Đã ghi nhận' : interest === 'error' ? 'Thử gửi lại' : 'Tôi quan tâm'}
+        {interest === 'pending' ? 'Đang ghi nhận…' : interest === 'saved' ? 'Đã ghi nhận' : interest === 'error' ? 'Thử gửi lại' : 'Tôi quan tâm báo cáo 19.000đ'}
         {interest === 'saved' ? <Check aria-hidden="true" size={19} /> : <ArrowRight aria-hidden="true" size={19} />}
       </button>
       <div className="beta-feedback" role="status">
@@ -241,7 +241,7 @@ export function BetaView(props: BetaViewProps) {
             </div>
             <p className="beta-kicker">Trắc nghiệm miễn phí · {total} tình huống</p>
             <h1 id={headingId} ref={heading} tabIndex={-1}>Bạn có thể bắt đầu <em>từ ưu thế nào?</em></h1>
-            <p className="beta-copy">Chọn cách bạn thường phản ứng trong những tình huống đời thường để khám phá ưu thế và tìm một hướng nghề tay trái đáng thử.</p>
+            <p className="beta-copy">Chọn cách bạn thường xử lý 12 tình huống công việc. Sau khoảng 3 phút, bạn sẽ có kết quả và một gợi ý để thử trong tuần này.</p>
             <div className="beta-landing-actions">
               {saved && (
                 <button type="button" className="beta-button beta-button--primary" onClick={onResume}>
@@ -249,7 +249,7 @@ export function BetaView(props: BetaViewProps) {
                 </button>
               )}
               <button type="button" className={`beta-button ${saved ? 'beta-button--secondary' : 'beta-button--primary'}`} onClick={onStart}>
-                {saved ? 'Làm bài mới' : 'Bắt đầu trắc nghiệm'} {!saved && <ArrowRight aria-hidden="true" size={19} />}
+                {saved ? 'Làm bài mới' : 'Làm quiz miễn phí'} {!saved && <ArrowRight aria-hidden="true" size={19} />}
               </button>
             </div>
             {oldVersion && <p className="beta-notice" role="status">Bài trắc nghiệm đã có phiên bản mới. Bạn có thể bắt đầu lại với bộ câu hỏi mới.</p>}

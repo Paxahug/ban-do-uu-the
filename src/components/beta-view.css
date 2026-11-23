@@ -25,6 +25,8 @@
   outline-offset: 3px;
 }
 
+.beta-view h1[tabindex="-1"]:focus { outline: none; }
+
 .beta-view .beta-header {
   min-height: 63px;
   padding: 8px max(16px, calc((100% - 480px) / 2));
