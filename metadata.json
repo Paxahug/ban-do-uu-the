@@ -1,0 +1,6 @@
+{
+  "name": "Bản Đồ Ưu Thế — Trắc Nghiệm Tiềm Năng & Nghề Tay Trái",
+  "description": "Ứng dụng trắc nghiệm tâm lý & khám phá ưu thế tiềm ẩn dựa trên thuyết đa trí thông minh, biểu đồ năng lực 6 chiều, định hướng nghề tay trái tại Việt Nam và xuất thẻ căn cước năng lực.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

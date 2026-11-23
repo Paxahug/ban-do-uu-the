@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dedicated safe hex styles for html2canvas export card (avoids oklch parsing issues in html2canvas) */
+.export-card-root {
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  color: #27272a;
+  background-color: #ffffff;
+}
+.export-card-root * {
+  box-sizing: border-box;
+}
+.export-card-display {
+  font-family: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, sans-serif;
+}
+.export-card-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
