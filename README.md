@@ -1,20 +1,28 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Bản Đồ Ưu Thế
 
-# Run and deploy your AI Studio app
+Preview gồm 12 câu tình huống công việc, thẻ PNG và CTA quan tâm báo cáo 19.000đ. Beta chưa thu tiền.
 
-This contains everything you need to run your app locally.
+## Preview local
 
-View your app in AI Studio: https://ai.studio/apps/4c0e53fd-4caa-40cb-8a26-dbe433e9f01e
+Cần Node.js 26 và npm. Từ thư mục dự án:
 
-## Run Locally
+```powershell
+rtk npm ci
+rtk npm run lint
+rtk npm test
+rtk npm run build
+rtk proxy npm exec -- wrangler d1 migrations apply quiz-events-local --local
+rtk proxy npm run preview:local
+```
 
-**Prerequisites:**  Node.js
+Mở http://127.0.0.1:8787/?qa=1. Preview chỉ nghe trên loopback, mọi sự kiện là QA. Dữ liệu D1 local nằm trong `.wrangler`. Không cần tài khoản Cloudflare cho preview.
 
+## Đọc phễu QA
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```powershell
+rtk proxy npm exec -- wrangler d1 execute quiz-events-local --local --command "SELECT event_name, COUNT(*) AS total FROM beta_events WHERE is_qa = 1 GROUP BY event_name ORDER BY event_name"
+```
+
+Khi public, lấy `is_qa = 0` theo phiên bản, kênh và thời gian. Bắt đầu dùng số phiên bắt đầu duy nhất chia cho phiên landing. Hoàn tất dùng lượt bắt đầu làm mẫu số. Tải/chia sẻ lấy hợp hai sự kiện, mẫu số là lượt xem kết quả. Ý định mua dùng lượt thấy đề nghị. Đáp án chỉ lưu trên thiết bị beta.
+
+Trước public cần duyệt nội dung, QA thiết bị thật, cấu hình D1 production và kiểm tra thẻ xem trước khi chia sẻ URL công khai. Bản build loại thư mục tài liệu export AI Studio.
