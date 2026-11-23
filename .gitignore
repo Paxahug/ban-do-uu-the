@@ -1,6 +1,8 @@
 node_modules/
 .npm-cache/
 .wrangler/
+wrangler.production.jsonc
+dist-release/
 build/
 dist/
 coverage/

@@ -25,4 +25,4 @@ rtk proxy npm exec -- wrangler d1 execute quiz-events-local --local --command "S
 
 Khi public, lấy `is_qa = 0` theo phiên bản, kênh và thời gian. Bắt đầu dùng số phiên bắt đầu duy nhất chia cho phiên landing. Hoàn tất dùng lượt bắt đầu làm mẫu số. Tải/chia sẻ lấy hợp hai sự kiện, mẫu số là lượt xem kết quả. Ý định mua dùng lượt thấy đề nghị. Đáp án chỉ lưu trên thiết bị beta.
 
-Trước public cần duyệt nội dung, QA thiết bị thật, cấu hình D1 production và kiểm tra thẻ xem trước khi chia sẻ URL công khai. Bản build loại thư mục tài liệu export AI Studio.
+Xem [quy trình phát hành](docs/PHAT-HANH.md) để kiểm tra nội dung, QA thiết bị thật, cấu hình D1 production và ảnh khi dán link công khai. [Truy vấn phễu](analytics/funnel.sql) tổng hợp theo phiên bản và nguồn truy cập.
