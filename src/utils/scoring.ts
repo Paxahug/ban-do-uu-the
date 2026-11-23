@@ -5,14 +5,14 @@ import {
   QUIZ_QUESTIONS,
   SECONDARY_MODIFIERS,
   SIDE_HUSTLES,
-} from '../data/quizData';
-import {
+} from '../data/quizData.ts';
+import type {
   DimensionKey,
   MatchedSideHustle,
   QuizReport,
   QuizStage,
   ScoredDimension,
-} from '../types/quiz';
+} from '../types/quiz.ts';
 
 export function calculateQuizReport(
   answers: Record<number, string>,

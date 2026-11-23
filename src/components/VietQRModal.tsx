@@ -37,6 +37,41 @@ export function VietQRModal({
   const [secondsLeft, setSecondsLeft] = useState<number>(15 * 60);
   const [verifyState, setVerifyState] = useState<'idle' | 'verifying' | 'verified'>('idle');
 
+  // Register order on mount
+  useEffect(() => {
+    if (!isOpen) return;
+    void fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderCode, amount: 19000 }),
+    }).catch(() => {});
+  }, [isOpen, orderCode]);
+
+  // Background auto-polling for payment confirmation (e.g. payOS webhook arrival)
+  useEffect(() => {
+    if (!isOpen || verifyState === 'verified') return;
+    const interval = window.setInterval(async () => {
+      try {
+        const res = await fetch(`/api/orders/${orderCode}`);
+        if (res.ok) {
+          const data = await res.json() as { isPaid?: boolean };
+          if (data.isPaid) {
+            setVerifyState('verified');
+            playSuccessChime(soundEnabled);
+            triggerHaptic([20, 40, 30]);
+            window.setTimeout(() => {
+              onSuccessUnlock();
+            }, 950);
+          }
+        }
+      } catch {
+        // Continue polling silently
+      }
+    }, 2500);
+
+    return () => window.clearInterval(interval);
+  }, [isOpen, orderCode, verifyState, soundEnabled, onSuccessUnlock]);
+
   useEffect(() => {
     if (!isOpen) return;
     const payload = buildVietQRDemoPayload(orderCode);
@@ -85,11 +120,22 @@ export function VietQRModal({
     }
   };
 
-  const handleConfirmPaid = () => {
+  const handleConfirmPaid = async () => {
     if (verifyState !== 'idle') return;
     playSoftClickSound(soundEnabled);
     triggerHaptic(18);
     setVerifyState('verifying');
+
+    try {
+      // Notify backend of mock-confirm if in preview / testing
+      await fetch('/api/orders/mock-confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderCode }),
+      }).catch(() => {});
+    } catch {
+      // Continue
+    }
 
     window.setTimeout(() => {
       setVerifyState('verified');

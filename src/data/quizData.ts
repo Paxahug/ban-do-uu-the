@@ -1,11 +1,11 @@
-import {
+import type {
   ArchetypeProfile,
   DimensionKey,
   DimensionMeta,
   FunnelTopicPreview,
   QuizQuestion,
   SideHustleItem,
-} from '../types/quiz';
+} from '../types/quiz.ts';
 
 export const DIMENSIONS: Record<DimensionKey, DimensionMeta> = {
   creative: {
