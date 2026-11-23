@@ -112,6 +112,7 @@ export default function App() {
     if (!attempt?.completed || attempt.interestSaved || interestRequests.current.has(attempt.id)) return;
     interestRequests.current.add(attempt.id);
     setInterestStatus({ attemptId: attempt.id, state: 'pending' });
+    observe('offer_view', attempt);
     try {
       await track('offer_interest', attempt);
       setAttempt(current => {
@@ -121,7 +122,7 @@ export default function App() {
         return next;
       });
     } catch {
-      setInterestStatus({ attemptId: attempt.id, state: 'error' });
+      setInterestStatus(current => current?.attemptId === attempt.id ? { attemptId: attempt.id, state: 'error' } : current);
     } finally {
       interestRequests.current.delete(attempt.id);
     }
