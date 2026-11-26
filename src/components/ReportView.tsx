@@ -85,14 +85,14 @@ export function ReportView({
         <div className="mb-6 pb-5 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-              01. Bản đồ đa trí thông minh ứng dụng
+              01. Bản đồ 6 thiên hướng ưu thế
             </p>
             <h2 className="text-xl sm:text-2xl font-bold text-zinc-800 dark:text-zinc-100 mt-1">
               Biểu đồ năng lực 6 chiều của bạn
             </h2>
           </div>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
-            Thang điểm chuẩn hóa 0 – 100
+            Thang điểm quy đổi 0 – 100
           </p>
         </div>
 

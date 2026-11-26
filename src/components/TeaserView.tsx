@@ -30,27 +30,26 @@ export function TeaserView({
                 Kết quả sơ bộ (5/24 câu)
               </span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono tabular-nums">Mã {report.archetype.code}</span>
-              <span aria-hidden="true">·</span>
-              <span>{report.archetype.rarityText}</span>
+              <span>Tín hiệu sớm</span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-800 dark:text-zinc-100 leading-tight">
-              Thiên hướng nổi trội sớm của bạn là{' '}
+              Trục đang dẫn đầu:{' '}
               <span className="text-emerald-700 dark:text-emerald-400">
-                {report.archetype.title}
-              </span>
+                {report.primary.meta.name}
+              </span>{' '}
+              — kết quả sơ bộ sau 5/24 câu
             </h1>
 
             <p className="text-[15px] sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
-              {report.archetype.teaserInsight}
+              Đây mới là tín hiệu ban đầu dựa trên 5 tình huống đầu tiên. Hoàn thiện thêm 19 tình huống còn lại sẽ giúp cân đối đủ 6 thiên hướng ưu thế và xác định nhóm nổi trội chính xác hơn.
             </p>
           </div>
 
           <div className="pt-6 border-t border-zinc-200/80 dark:border-zinc-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Trục năng lực dẫn đầu hiện tại
+                Trục đang dẫn đầu (sơ bộ)
               </p>
               <p className="text-base font-bold text-zinc-800 dark:text-zinc-100 mt-1">
                 {report.primary.meta.name}
@@ -87,7 +86,7 @@ export function TeaserView({
             <ul className="space-y-2.5 text-sm text-zinc-300 pt-1">
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>Trọn bộ 24 tình huống đời sống chuẩn hóa theo đa trí thông minh</span>
+                <span>Trọn bộ 24 tình huống đời sống khám phá 6 thiên hướng ưu thế</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -220,6 +219,13 @@ export function TeaserView({
           </div>
         </div>
       </div>
+
+      {/* Disclaimer */}
+      <footer className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed text-center max-w-3xl mx-auto">
+          Bài khám phá xu hướng cá nhân dựa trên câu trả lời tự báo, không phải công cụ chẩn đoán hay bài kiểm tra chuẩn hoá, và không dự đoán thu nhập.
+        </p>
+      </footer>
     </div>
   );
 }

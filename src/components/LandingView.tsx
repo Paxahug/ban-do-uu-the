@@ -53,7 +53,7 @@ export function LandingView({
         <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
           <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
             <span className="font-semibold text-emerald-700 dark:text-emerald-400">
-              Trắc nghiệm đa trí thông minh ứng dụng
+              Khám phá 6 thiên hướng ưu thế (phi chẩn đoán)
             </span>
             <span aria-hidden="true">·</span>
             <span>Dành cho người trẻ tại Việt Nam</span>
@@ -420,6 +420,13 @@ export function LandingView({
           </div>
         </div>
       )}
+
+      {/* Disclaimer Footer */}
+      <footer className="pt-8 border-t border-zinc-200 dark:border-zinc-800">
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed text-center max-w-3xl mx-auto">
+          Bài khám phá xu hướng cá nhân dựa trên câu trả lời tự báo, không phải công cụ chẩn đoán hay bài kiểm tra chuẩn hoá, và không dự đoán thu nhập.
+        </p>
+      </footer>
     </div>
   );
 }
